@@ -423,6 +423,7 @@ class Plotter
                 }
             }
 
+            // Motor stop conditions
             while ((!leftDone || !rightDone) && (!e_stop)) {
                 if (!leftDone && fabs(leftMotor.position(degrees) - startL) >= fabs(left_deg)) {
                     leftMotor.stop(brake);
@@ -436,6 +437,7 @@ class Plotter
                 wait(5, msec);
             }
 
+            // Update point
             current_point = destination;
         }
 
@@ -452,6 +454,7 @@ class Plotter
                 
                 Point start = current_point;
                 Point nextPoint;
+                // Split the entire path into small segments
                 for(int i=1; i<= num_steps; i++){
                     nextPoint.x = start.x+i*STEP_DIST/hype_length*delta_x;
                     nextPoint.y = start.y + i*STEP_DIST/hype_length*delta_y;
@@ -465,8 +468,6 @@ class Plotter
         }
 
 };
-
-
 
 void draw_shape(int num_coords, Plotter& plotter, const Point to_draw[], bool &e_stop){
   int i = 1;
@@ -490,8 +491,6 @@ void vector_path(bool& pen_up, Plotter& plotter, const Point to_draw[], bool &e_
 }
 
 
-// Button for E-stop
-// Button for controller control
 int main(){
 
     timer drawing_timer;
@@ -537,13 +536,7 @@ int main(){
         remote_control(pen_up);
     }
     else {
-        //bool temp = false;
-        //Point p1 = {52, 46};
-        //Point p2 = {72, 46};
-        //plotter.move_point_to_point(p1, temp);
-        //plotter.move_path(p2, temp);
-        //plotter.move_path(p1, temp);
-        
+        //Autonomous
         int shape_num = pick_shape();
 
         drawing_timer.clear();
